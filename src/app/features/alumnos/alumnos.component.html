@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alumnos - Sistema de Notas</title>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <h1>Sistema de Notas</h1>
+            <p>Listado de alumnos</p>
+        </header>
+
+        <main>
+
+            <section class="card">
+
+                <div class="titulo-seccion">
+                    <div>
+                        <h2>Alumnos</h2>
+                        <p>Consulta de alumnos registrados</p>
+                    </div>
+
+                    <select id="limit">
+                        <option value="5">5 por página</option>
+                        <option value="10">10 por página</option>
+                        <option value="20">20 por página</option>
+                    </select>
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre completo</th>
+                                <th>DNI apoderado</th>
+                                <th>Teléfono</th>
+                                <th>Fecha de nacimiento</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaAlumnos">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="paginacion">
+
+                    <button id="btnAnterior">
+                        Anterior
+                    </button>
+
+                    <span id="infoPagina">
+                        Página 1 de 1
+                    </span>
+
+                    <button id="btnSiguiente">
+                        Siguiente
+                    </button>
+
+                </div>
+
+                <div class="alumnos-container">
+
+                <h1>Alumnos</h1>
+
+                <div *ngIf="cargando" class="mensaje">
+                    Cargando alumnos...
+                </div>
+
+                <div *ngIf="mensaje" class="mensaje error">
+                    {{ mensaje }}
+                </div>
+
+                <div *ngIf="!cargando && alumnos.length > 0">
+
+                    <table>
+                    <thead>
+                        <tr>
+                        <th>ID</th>
+                        <th>Nombre completo</th>
+                        <th>DNI apoderado</th>
+                        <th>Teléfono</th>
+                        <th>Fecha de nacimiento</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let alumno of alumnos">
+                        <td>{{ alumno.id_alumno }}</td>
+                        <td>{{ alumno.nombre_completo }}</td>
+                        <td>{{ alumno.dni_apoderado }}</td>
+                        <td>{{ alumno.telefono }}</td>
+                        <td>{{ alumno.fecha_nacimiento }}</td>
+                        </tr>
+                    </tbody>
+                    </table>
+
+                    <div class="paginacion">
+
+                    <button
+                        (click)="paginaAnterior()"
+                        [disabled]="paginaActual === 1">
+                        Anterior
+                    </button>
+
+                    <span>
+                        Página {{ paginaActual }} de {{ totalPaginas }}
+                    </span>
+
+                    <button
+                        (click)="siguientePagina()"
+                        [disabled]="paginaActual === totalPaginas">
+                        Siguiente
+                    </button>
+
+                    </div>
+
+                </div>
+
+                <div *ngIf="!cargando && alumnos.length === 0 && !mensaje">
+                    No hay alumnos registrados.
+                </div>
+
+                </div>                
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/alumnos.js"></script>
+
+</body>
+</html>
